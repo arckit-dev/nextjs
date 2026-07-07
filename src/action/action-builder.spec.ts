@@ -86,12 +86,36 @@ describe('actionBuilder', () => {
     expect(await action()).toEqual({ success: true, data: 6 });
   });
 
-  it('should catch errors and return error result', async () => {
+  it('should catch unexpected errors and return a generic error code', async () => {
     const action = actionBuilder().execute(async () => {
       throw new Error('boom');
     });
 
-    expect(await action()).toEqual({ success: false, error: expect.any(Error) });
+    expect(await action()).toEqual({ success: false, error: 'internal-error' });
+  });
+
+  it('should expose unexpected error message when exposeErrorMessage is enabled', async () => {
+    const action = actionBuilder({ exposeErrorMessage: true }).execute(async () => {
+      throw new Error('boom');
+    });
+
+    expect(await action()).toEqual({ success: false, error: 'boom' });
+  });
+
+  it('should pass thrown string errors through as error codes', async () => {
+    const action = actionBuilder().execute(async () => {
+      throw 'test.error';
+    });
+
+    expect(await action()).toEqual({ success: false, error: 'test.error' });
+  });
+
+  it('should apply error prefix to generic error code', async () => {
+    const action = actionBuilder({ errorPrefix: 'global' }).execute(async () => {
+      throw new Error('boom');
+    });
+
+    expect(await action()).toEqual({ success: false, error: 'global.internal-error' });
   });
 
   it('should apply error prefix', async () => {
