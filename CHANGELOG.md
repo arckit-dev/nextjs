@@ -1,3 +1,10 @@
+## [2.2.2](https://github.com/arckit-dev/nextjs/compare/v2.2.1...v2.2.2) (2026-07-07)
+
+
+### Bug Fixes
+
+* **action:** return string error codes from actionBuilder instead of raw errors ([607eff2](https://github.com/arckit-dev/nextjs/commit/607eff268ca28d07118ca463a49840d40ed069ec))
+
 ## [2.2.1](https://github.com/arckit-dev/nextjs/compare/v2.2.0...v2.2.1) (2026-06-15)
 
 
