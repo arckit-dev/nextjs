@@ -95,12 +95,21 @@ const buildPipeline = <TResult, TError extends string>(
 
 type ActionBuilderOptions = {
   errorPrefix?: string;
+  exposeErrorMessage?: boolean;
+};
+
+const toErrorCode = (options?: ActionBuilderOptions) => (error: unknown) => {
+  if (typeof error === 'string') return error;
+  if (options?.exposeErrorMessage) return error instanceof Error ? error.message : String(error);
+  return 'internal-error';
 };
 
 const formatError =
   <TError>(options?: ActionBuilderOptions) =>
-  (error: unknown): TError =>
-    (options?.errorPrefix ? [options.errorPrefix, error].join('.') : error) as TError;
+  (error: unknown): TError => {
+    const code = toErrorCode(options)(error);
+    return (options?.errorPrefix ? [options.errorPrefix, code].join('.') : code) as TError;
+  };
 
 export const actionBuilder = (options?: ActionBuilderOptions): ActionBuilder<object> => {
   const createBuilder = <TCtx extends object>(entries: MiddlewareEntry[]): ActionBuilder<TCtx> =>

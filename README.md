@@ -62,6 +62,8 @@ export const myAction = actionBuilder()
   .execute(async ({ input }) => result);
 ```
 
+Unexpected errors thrown during execution are caught and returned as `{ success: false, error: 'internal-error' }`, keeping technical details server-side. Thrown strings pass through as error codes (namespaced by `errorPrefix` when set), and `actionBuilder({ exposeErrorMessage: true })` returns the original error message instead of the generic code.
+
 ### Server action hook
 
 ```typescript
