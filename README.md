@@ -6,7 +6,7 @@ Next.js App Router utilities — page/layout/action/route builders with middlewa
 [![npm downloads](https://img.shields.io/npm/dm/@arckit/nextjs)](https://www.npmjs.com/package/@arckit/nextjs)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/@arckit/nextjs)](https://bundlephobia.com/package/@arckit/nextjs)
 [![codecov](https://codecov.io/gh/arckit-dev/nextjs/graph/badge.svg)](https://codecov.io/gh/arckit-dev/nextjs)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 ## Table of Contents
 

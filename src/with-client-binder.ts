@@ -1,4 +1,4 @@
-import type { InjectionKey } from 'piqure/src/Providing';
+import type { InjectionKey } from 'piqure';
 import type { ComponentType, ReactNode } from 'react';
 
 type ClientBinderComponent = ComponentType<{ bind: InjectionKey<unknown>; to: unknown; children: ReactNode }>;

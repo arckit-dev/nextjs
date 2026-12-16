@@ -1,6 +1,6 @@
 'use client';
 
-import type { InjectionKey } from 'piqure/src/Providing';
+import type { InjectionKey } from 'piqure';
 import { useActionState } from 'react';
 import type { ServerActionError, ServerActionResult, ServerActionSuccess } from './result';
 import { ERROR_PREFIX_KEY } from './technical-error-formatter';

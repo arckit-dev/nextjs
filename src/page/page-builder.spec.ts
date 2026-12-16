@@ -1,4 +1,4 @@
-import type { InjectionKey } from 'piqure/src/Providing';
+import type { InjectionKey } from 'piqure';
 import { describe, expect, it } from 'vitest';
 import { createPageBuilder } from './page-builder';
 import type { PageProps } from './types';
