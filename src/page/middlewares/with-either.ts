@@ -1,4 +1,4 @@
-import { Either } from 'effect';
+import { Result } from 'effect';
 import { notFound } from 'next/navigation';
 
 type ErrorHandlers<E extends { _tag: string }> = {
@@ -8,13 +8,13 @@ type ErrorHandlers<E extends { _tag: string }> = {
 export const withEither =
   <TKey extends string, TContext, TError extends { _tag: string }, TData>(
     key: TKey,
-    fetcher: (ctx: TContext) => Promise<Either.Either<TData, TError>>,
+    fetcher: (ctx: TContext) => Promise<Result.Result<TData, TError>>,
     handlers: ErrorHandlers<TError> = {}
   ) =>
   async (ctx: TContext, _props: unknown): Promise<{ ctx: { [K in TKey]: TData } }> => {
     const result = await fetcher(ctx);
-    if (!Either.isLeft(result)) return { ctx: { [key]: result.right } as { [K in TKey]: TData } };
-    const error = result.left;
+    if (!Result.isFailure(result)) return { ctx: { [key]: result.success } as { [K in TKey]: TData } };
+    const error = result.failure;
     const handler = handlers[error._tag as keyof typeof handlers];
     return handler ? handler(error as Parameters<typeof handler>[0]) : notFound();
   };

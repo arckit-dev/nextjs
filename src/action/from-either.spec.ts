@@ -1,4 +1,4 @@
-import { Either } from 'effect';
+import { Result } from 'effect';
 import { describe, expect, it } from 'vitest';
 import { fromEither } from './from-either';
 import { ServerActionError, ServerActionSuccess } from './result';
@@ -7,8 +7,8 @@ type NotFound = { _tag: 'NotFound' };
 
 const onError = { NotFound: 'client.notFound' } as const;
 
-const findName = async ({ id }: { id: number }): Promise<Either.Either<string, NotFound>> =>
-  id === 1 ? Either.right('Jean') : Either.left({ _tag: 'NotFound' });
+const findName = async ({ id }: { id: number }): Promise<Result.Result<string, NotFound>> =>
+  id === 1 ? Result.succeed('Jean') : Result.fail({ _tag: 'NotFound' });
 
 describe('fromEither', () => {
   it('should return a success holding the result', async () => {

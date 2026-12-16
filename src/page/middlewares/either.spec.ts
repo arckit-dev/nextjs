@@ -1,11 +1,11 @@
-import { Either } from 'effect';
+import { Result } from 'effect';
 import { describe, expect, it } from 'vitest';
 import { withEither, withOptionalEither } from './either';
 
 type NotFound = { _tag: 'NotFound' };
 
-const found = async (): Promise<Either.Either<string, NotFound>> => Either.right('Jean');
-const missing = async (): Promise<Either.Either<string, NotFound>> => Either.left({ _tag: 'NotFound' });
+const found = async (): Promise<Result.Result<string, NotFound>> => Result.succeed('Jean');
+const missing = async (): Promise<Result.Result<string, NotFound>> => Result.fail({ _tag: 'NotFound' });
 
 describe('withEither', () => {
   it('should add the result to the context', async () => {
