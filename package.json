@@ -216,7 +216,7 @@
     "@arckit/resultset": "1.1.0",
     "@arckit/telemetry": "^1.1.1",
     "@arethetypeswrong/cli": "^0.18.5",
-    "@biomejs/biome": "^2.4.0",
+    "@biomejs/biome": "^2.6.10",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@semantic-release/changelog": "^7.0.0",
