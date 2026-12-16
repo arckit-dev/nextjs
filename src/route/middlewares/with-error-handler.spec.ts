@@ -1,6 +1,7 @@
 import type { ErrorCapture, ErrorRecord, ErrorReporter } from '@arckit/telemetry';
 import { describe, expect, it } from 'vitest';
-import { createWithErrorHandler, withErrorHandler } from './with-error-handler';
+import { createWithErrorHandler } from './create-with-error-handler';
+import { withErrorHandler } from './with-error-handler';
 
 const syncScheduler = (fn: () => void): void => fn();
 
