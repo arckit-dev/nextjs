@@ -1,9 +1,9 @@
-import type { I18nConfig, Namespace, TypedTFunction } from '@arckit/i18n';
+import type { I18nConfig, Namespace, ResourceLoader, TypedTFunction } from '@arckit/i18n';
 import { detectLng, RESOURCE_LOADER, TRANSLATION } from '@arckit/i18n';
 import type { Provider } from '@arckit/pipeline';
 import i18next, { type i18n, type Resource } from 'i18next';
 import { headers } from 'next/headers';
-import type { InjectionKey } from 'piqure/src/Providing';
+import type { InjectionKey } from 'piqure';
 import type { ComponentType, ReactNode } from 'react';
 import { cache } from 'react';
 
@@ -88,7 +88,7 @@ export const createInitI18n =
       fallbackLng: config.fallbackLng
     });
 
-    const loadResources = inject(RESOURCE_LOADER);
+    const loadResources = inject<ResourceLoader>(RESOURCE_LOADER);
     const namespaceResources = await loadResources(lng, namespaces);
 
     const instance = i18next.createInstance();

@@ -82,8 +82,8 @@ importers:
         specifier: ^16.0.0
         version: 16.2.6(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       piqure:
-        specifier: ^2.2.0
-        version: 2.2.0
+        specifier: ^2.3.1
+        version: 2.3.1
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -3004,8 +3004,8 @@ packages:
     resolution: {integrity: sha512-C3FsVNH1udSEX48gGX1xfvwTWfsYWj5U+8/uK15BGzIGrKoUpghX8hWZwa/OFnakBiiVNmBvemTJR5mcy7iPcg==}
     engines: {node: '>=4'}
 
-  piqure@2.2.0:
-    resolution: {integrity: sha512-fE7oSwHyymXBd2utypu6wMZzydsLbKvbQvPCSZ91+ElEnVrDcQeEOPW1haiixXi6gmp3zo68Jn7kGRJGNiCJCQ==}
+  piqure@2.3.1:
+    resolution: {integrity: sha512-/8AyEg2IRfFKSfv+zdM5icQaqbzrP9SCW4rdOQwj+PrsfJpYV2Wow/4nPrfbcXgkHZYjE30Cctn5gpoJKW1ACA==}
 
   pirates@4.0.7:
     resolution: {integrity: sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==}
@@ -6303,7 +6303,7 @@ snapshots:
 
   pify@3.0.0: {}
 
-  piqure@2.2.0: {}
+  piqure@2.3.1: {}
 
   pirates@4.0.7: {}
 

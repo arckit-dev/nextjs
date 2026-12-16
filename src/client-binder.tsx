@@ -1,6 +1,6 @@
 'use client';
 
-import type { InjectionKey } from 'piqure/src/Providing';
+import type { InjectionKey } from 'piqure';
 import { type ReactNode, useEffect, useRef } from 'react';
 
 type ProvideLazy = <T>(key: InjectionKey<T>, factory: () => T) => void;
