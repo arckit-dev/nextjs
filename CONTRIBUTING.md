@@ -19,7 +19,7 @@ pnpm test
 
 | Command | Description |
 |---------|-------------|
-| `pnpm build` | Build with tsup (ESM + CJS + declarations) |
+| `pnpm build` | Build with tsdown (ESM + CJS + declarations) |
 | `pnpm dev` | Build in watch mode |
 | `pnpm test` | Run Vitest unit tests |
 | `pnpm test:coverage` | Run tests with coverage |
